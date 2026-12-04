@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 01 — Regression Analysis for Pricing Prediction | Fong Chin Wai (Vivi)</title>
+<meta name="description" content="Assignment 01 of CISC7204: a six-module regression workflow on automobile, laptop, used-car and King County housing data, with cross-validation and Ridge regularisation tuned by GridSearchCV.">
+<meta name="author" content="Fong Chin Wai (Vivi)">
+<meta name="theme-color" content="#1B4F72">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 31 14 9l7 17 5-12 9 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="9" r="2.5" fill="currentColor"/><circle cx="21" cy="26" r="2.5" fill="currentColor"/></svg>
+      <span>Fong Chin Wai (Vivi) / Data Science</span>
+    </a>
+    <div class="navlinks">
+      <a href="index.html#work">Work</a>
+      <a class="hide-sm" href="assignment01.html" aria-current="page">Assignment 01</a>
+      <a class="hide-sm" href="assignment02.html">Assignment 02</a>
+      <a class="hide-sm" href="macau-transport.html">Macau Transport</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#ai">AI &amp; Feedback</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="detail-hero">
+    <div class="container">
+      <p class="crumb"><a href="index.html">&larr; Portfolio home</a></p>
+      <p class="eyebrow">Assignment 01 &middot; Modules 01&ndash;06 &middot; Individual work</p>
+      <h1>Regression Analysis for Pricing Prediction</h1>
+      <p class="lede">Six notebooks that take raw automobile, laptop, used-car and housing files and turn them into a tested regression workflow: profile, clean with logged decisions, rank predictors by correlation, then compare simple, multiple and polynomial models before settling the question with cross-validation and Ridge regularisation.</p>
+      <ul class="meta-row">
+        <li><b>Role</b> Individual &mdash; all six notebooks</li>
+        <li><b>Tools</b> Python, pandas, scikit-learn, Matplotlib, Seaborn</li>
+        <li><b>Notebooks</b> 6</li>
+        <li><b>Status</b> Completed</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="container">
+
+      <section id="question">
+        <h2>Research question</h2>
+        <p>How accurately can the market price of a product or a property &mdash; used cars, laptops, and houses &mdash; be predicted from its measurable features using linear regression models, and which features carry the most explanatory weight?</p>
+        <p>The question is deliberately narrow. It is not &ldquo;build a pricing engine&rdquo;; it is &ldquo;find out which model class survives an honest test, and which columns do the work&rdquo;. That is why the assignment ends with cross-validation and a regularised model rather than with the highest training R&sup2; I could reach.</p>
+      </section>
+
+      <section id="data">
+        <h2>Datasets and permissions</h2>
+        <p>All five files are public or course-provided teaching data, redistributed only for the assessment of CISC7204. No credentials, API keys, personal records or restricted data are included.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>File</th><th>Content</th><th>Source and permission</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>data/auto.csv</code></td>
+              <td>1985 automobile data, 205 rows and 26 attributes (engine size, horsepower, curb weight, price)</td>
+              <td>UCI Machine Learning Repository, Automobile Data Set (<code>imports-85.data</code>). Public teaching dataset, free to reuse with attribution.</td>
+            </tr>
+            <tr>
+              <td><code>data/clean_df.csv</code><br><code>data/module_5_auto.csv</code></td>
+              <td>Cleaned automobile data with <code>?</code> placeholders converted to NaN and dtypes corrected; feature-engineered version used for cross-validation and Ridge</td>
+              <td>Derived inside this repository from <code>auto.csv</code> by Module 02 and Module 05.</td>
+            </tr>
+            <tr>
+              <td><code>data/laptops.csv</code></td>
+              <td>Laptop specifications and prices</td>
+              <td>IBM Skills Network, DA0101EN course data. Course-provided teaching data, used for coursework only.</td>
+            </tr>
+            <tr>
+              <td><code>data/usedcars.csv</code></td>
+              <td>Used-car listings for the multiple regression exercise</td>
+              <td>IBM Skills Network, DA0101EN course data. Course-provided teaching data, used for coursework only.</td>
+            </tr>
+            <tr>
+              <td><code>data/housing.csv</code></td>
+              <td>King County house sales, 21,613 rows, May 2014 to May 2015</td>
+              <td>Kaggle, House Sales in King County, USA. Public dataset used under Kaggle's terms, no personal identifiers included.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="method">
+        <h2>Methods and tools</h2>
+        <p>Environment: Python 3 in Jupyter Notebook, with pandas, NumPy, Matplotlib, seaborn and scikit-learn.</p>
+        <ol class="steps-ol">
+          <li><strong>Acquisition.</strong> Read the raw files unchanged, restore headers and units, and record where every file came from, so the provenance survives the analysis.</li>
+          <li><strong>Wrangling.</strong> Convert <code>?</code> placeholders to NaN, impute numeric columns with the mean only where the field is genuinely recoverable, correct data types, encode categorical variables, and bin horsepower into interpretable bands. Every change is logged in the notebook rather than applied silently.</li>
+          <li><strong>Exploratory analysis.</strong> Correlation matrices, scatter plots, histograms and box plots, used to rank predictors before anything is fitted.</li>
+          <li><strong>Modelling.</strong> Simple linear regression, multiple linear regression and polynomial regression on train/test splits; <code>cross_val_score</code> to check stability across folds; <code>Ridge</code> with <code>GridSearchCV</code> to tune the penalty alpha.</li>
+          <li><strong>Evaluation.</strong> R-squared and MSE reported on the held-out test set, never on the training set.</li>
+        </ol>
+      </section>
+
+      <section id="findings">
+        <h2>Key findings</h2>
+        <ol class="findings">
+          <li><b>Engine size and horsepower dominate automobile price.</b> In the 205-row 1985 automobile data, <code>engine-size</code> has the strongest correlation with price at <b>r = 0.872</b>, with horsepower close behind, so a two-variable model already captures most of the predictable variation.</li>
+          <li><b>Square footage dominates house price.</b> In the <b>21,613-row</b> King County data, living-area square footage is the single strongest numeric correlate of sale price; location and condition add a smaller but real contribution.</li>
+          <li><b>Regularisation beats an unrestrained flexible model.</b> Polynomial regression overfits the training split, while Ridge regression with a grid-searched alpha lifts the test-set R-squared and reduces the spread of MSE across folds.</li>
+          <li><b>Data quality decides the result.</b> Mean imputation and dtype correction in Module 02 change the fitted coefficients &mdash; which is exactly why those cleaning decisions are documented step by step instead of being applied silently.</li>
+        </ol>
+      </section>
+
+      <section id="figures">
+        <h2>Representative figures</h2>
+        <p>All four are outputs of the notebooks in this repository, exported to <code>figures/</code> in the project repository and copied into <code>assets/</code> here.</p>
+        <div class="figs two">
+          <figure class="fig">
+            <img src="assets/regression/images/m03_scatter_engine_size_vs_price.png" alt="Scatter plot of engine size against price">
+            <figcaption>Module 03 &mdash; engine size against price, the strongest single relationship in the automobile data (r = 0.872).</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/regression/images/m04_model_comparison_r2_mse.png" alt="Comparison of R squared and MSE across the simple, multiple and polynomial models">
+            <figcaption>Module 04 &mdash; R&sup2; and MSE side by side for the simple, multiple and polynomial models.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/regression/images/m05_gridsearch_alpha_tuning.png" alt="Grid search output showing the best alpha for Ridge regression">
+            <figcaption>Module 05 &mdash; GridSearchCV over the Ridge penalty; the tuned alpha improves the test-set R&sup2;.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/regression/images/m06_price_vs_sqft_correlations.png" alt="Correlation view of price against square footage in the King County housing data">
+            <figcaption>Module 06 &mdash; the housing project: living-area square footage as the leading numeric correlate of sale price.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="limitations">
+        <h2>Limitations</h2>
+        <ul class="feedback-list">
+          <li>The automobile data describes 1985 models. The modelling workflow transfers to other markets; the absolute price levels and feature effects do not.</li>
+          <li>The housing data covers one county over roughly one year, so the fitted relationship is local to King County and to that period.</li>
+          <li>Mean imputation reduces variance in the imputed columns and can bias coefficients when missingness is not random.</li>
+          <li>The models are linear in their parameters. They demonstrate a defensible regression workflow; they are not a market-ready pricing tool.</li>
+        </ul>
+      </section>
+
+      <section id="reproduce">
+        <h2>How to reproduce</h2>
+        <p>Clone the project repository, install the dependencies from its <code>requirements.txt</code>, start Jupyter from the repository root, then run the six notebooks in this order &mdash; each one depends on the artefacts the previous step wrote.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>Order</th><th>Notebook path</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>notebooks/assignment01/A1_Module01_Lab01_DataAcquisition.ipynb</code></td><td>Load the raw files, inspect shape, dtypes and provenance</td></tr>
+            <tr><td>2</td><td><code>notebooks/assignment01/A1_Module02_Lab01_Wrangling.ipynb</code></td><td>Handle missing values, bin features, fix dtypes, write <code>clean_df.csv</code></td></tr>
+            <tr><td>3</td><td><code>notebooks/assignment01/A1_Module03_Lab01_EDA.ipynb</code></td><td>Correlation analysis and descriptive plots</td></tr>
+            <tr><td>4</td><td><code>notebooks/assignment01/A1_Module04_Lab01_LinearRegression.ipynb</code></td><td>Simple, multiple and polynomial regression with R&sup2; and MSE</td></tr>
+            <tr><td>5</td><td><code>notebooks/assignment01/A1_Module05_Lab01_CrossValidation_Ridge.ipynb</code></td><td>Cross-validation and Ridge regression tuned with GridSearchCV</td></tr>
+            <tr><td>6</td><td><code>notebooks/assignment01/A1_Module06_FinalProj_HousePrice.ipynb</code></td><td>Final project: house-price prediction on the King County data</td></tr>
+          </tbody>
+        </table>
+        <ol class="steps-ol">
+          <li><code>git clone https://github.com/FongChinWai-Vivi/data-science-project.git</code> and enter the folder.</li>
+          <li>Create a virtual environment (<code>python -m venv .venv</code>) and activate it.</li>
+          <li><code>pip install -r requirements.txt</code>.</li>
+          <li>Run <code>jupyter notebook</code> from the repository root; Assignment 01 notebooks read their inputs from the shared <code>data/</code> folder, so they must run from the root, not from inside <code>notebooks/</code>.</li>
+        </ol>
+        <p class="note">Notebooks were executed top to bottom before submission; rerunning a notebook regenerates its charts in place, and the PNG files in <code>figures/</code> are the versions committed to the repository.</p>
+      </section>
+
+      <section id="contribution">
+        <h2>My contribution</h2>
+        <p>Assignment 01 is individual work. I wrote and executed all six notebooks myself, and the figures on this page are their outputs:</p>
+        <ul class="feedback-list">
+          <li>Designed the pipeline order &mdash; acquisition, wrangling, EDA, three regression families, cross-validation and regularisation, then the housing final project &mdash; so that each notebook only depends on what the previous one wrote.</li>
+          <li>Made and documented the cleaning decisions: <code>?</code> placeholders to NaN, mean imputation where the field is recoverable, dtype correction, categorical encoding and horsepower binning.</li>
+          <li>Built the model comparison in Module 04 and rejected polynomial regression after it overfit the training split, then tuned the Ridge penalty with GridSearchCV in Module 05.</li>
+          <li>Wrote the interpretation and the limitations, including the caveat that the automobile results describe 1985 models.</li>
+        </ul>
+        <ul class="files">
+          <li><span class="lbl">Repository</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project" target="_blank" rel="noopener">github.com/FongChinWai-Vivi/data-science-project</a></li>
+          <li><span class="lbl">Notebooks</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project/tree/main/notebooks/assignment01" target="_blank" rel="noopener">data-science-project / notebooks / assignment01</a></li>
+          <li><span class="lbl">Data</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project/tree/main/data" target="_blank" rel="noopener">data-science-project / data</a></li>
+          <li><span class="lbl">Live site</span> <a href="https://fongchinwai-vivi.github.io/data-science-project/" target="_blank" rel="noopener">fongchinwai-vivi.github.io/data-science-project/</a></li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation">
+        <div class="side">
+          <a class="btn" href="index.html">&larr; All projects</a>
+        </div>
+        <div class="side">
+          <a class="btn btn-primary" href="assignment02.html">Next: Data Visualization Toolkit &rarr;</a>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <span>&copy; 2026 Fong Chin Wai (Vivi) &middot; mc653748 &middot; <a href="mailto:mc65374@um.edu.mo">mc65374@um.edu.mo</a></span>
+    <span>CISC7204 Data Science Practice (2026-1) &middot; Practice 9 &middot; Built with GitHub Pages</span>
+  </div>
+</footer>
+
+</body>
+</html>

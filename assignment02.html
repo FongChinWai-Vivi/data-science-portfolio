@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 02 — Data Visualization Toolkit | Fong Chin Wai (Vivi)</title>
+<meta name="description" content="Assignment 02 of CISC7204: twelve notebooks covering line charts, plot types, statistics, time trends, waffle charts, word clouds, Folium maps and Plotly/Dash dashboards, applied to Canadian immigration, airline, automobile and wildfire data.">
+<meta name="author" content="Fong Chin Wai (Vivi)">
+<meta name="theme-color" content="#1B4F72">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 31 14 9l7 17 5-12 9 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="9" r="2.5" fill="currentColor"/><circle cx="21" cy="26" r="2.5" fill="currentColor"/></svg>
+      <span>Fong Chin Wai (Vivi) / Data Science</span>
+    </a>
+    <div class="navlinks">
+      <a href="index.html#work">Work</a>
+      <a class="hide-sm" href="assignment01.html">Assignment 01</a>
+      <a class="hide-sm" href="assignment02.html" aria-current="page">Assignment 02</a>
+      <a class="hide-sm" href="macau-transport.html">Macau Transport</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#ai">AI &amp; Feedback</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="detail-hero">
+    <div class="container">
+      <p class="crumb"><a href="index.html">&larr; Portfolio home</a></p>
+      <p class="eyebrow">Assignment 02 &middot; 12 notebooks &middot; Individual work, submitted as Pair 08</p>
+      <h1>Data Visualization Toolkit</h1>
+      <p class="lede">Twelve notebooks that build a working vocabulary of chart types on one 195-country immigration dataset, then carry that vocabulary into interactive Plotly figures, a Dash dashboard with callbacks, geographic maps with Folium, and a final project on automobile sales during recessions.</p>
+      <ul class="meta-row">
+        <li><b>Role</b> Individual &mdash; all twelve notebooks</li>
+        <li><b>Tools</b> pandas, Matplotlib, Seaborn, Plotly, Dash, Folium</li>
+        <li><b>Notebooks</b> 12</li>
+        <li><b>Status</b> Completed</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="container">
+
+      <section id="question">
+        <h2>Research question</h2>
+        <p>Which chart type answers which question, and does adding interactivity change what a reader can ask of the same data?</p>
+        <p>The immigration file is the constant. Line charts, area charts, histograms, box plots, scatter plots, waffles, word clouds, choropleths and dashboards are then applied to it in turn, so the comparison is between visual grammars rather than between datasets. That framing is what makes the final choice &mdash; the chart that answers the question with the least decoration &mdash; defensible.</p>
+      </section>
+
+      <section id="data">
+        <h2>Datasets and permissions</h2>
+        <p>Four course-provided teaching datasets, all public or licensed for coursework, aggregated to country and month level. No individual records or personal data are present.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>File</th><th>Content</th><th>Source and permission</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>data/Canada.csv</code></td>
+              <td>Immigration to Canada by source country, 195 countries, annual columns from 1980 to 2013, plus continent, region and development index</td>
+              <td>IBM Skills Network visualisation course data (United Nations migration series). Course-provided teaching data.</td>
+            </tr>
+            <tr>
+              <td><code>data/airline_data.csv</code></td>
+              <td>US domestic flight data, 27,000 rows and 110 columns, sampled to 500 rows with <code>random_state=42</code> for the dashboard</td>
+              <td>IBM Skills Network dashboard course data. Course-provided teaching data.</td>
+            </tr>
+            <tr>
+              <td><code>data/automobile-sales.csv</code></td>
+              <td>Monthly automobile sales with recession indicators, 2,112 rows and 15 columns</td>
+              <td>IBM Skills Network data used for the final project in Module 05.</td>
+            </tr>
+            <tr>
+              <td>Wildfire data (practice set)</td>
+              <td>Australian wildfire records used for the practice lab on geographic aggregation</td>
+              <td>Public teaching dataset supplied with the course materials.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="method">
+        <h2>Methods and tools</h2>
+        <p>Environment: Python 3 in Jupyter Notebook, with pandas for reshaping, Matplotlib and Seaborn for static charts, Plotly for interactive figures, Dash for the callback dashboard, and Folium for maps.</p>
+        <ol class="steps-ol">
+          <li><strong>Reshape once, plot many times.</strong> The wide annual immigration table is melted to a long format, so every later notebook can slice by country, year, continent or region without repeating the transformation.</li>
+          <li><strong>Chart families on purpose.</strong> Each lab matches a question to a chart: line charts for trends over years, area charts for cumulative composition, histograms and box plots for the shape of the distribution, scatter plots for relationships, waffles for proportional composition across a small set, word clouds for frequency, choropleths for geography.</li>
+          <li><strong>Interactivity.</strong> Plotly figures with hover and zoom, then a Dash app with callbacks that re-render charts when the reader changes the input year, validated at 2010 and 2019.</li>
+          <li><strong>Final project.</strong> The automobile-sales notebook tests the effect of recession periods on monthly sales with a grouped comparison, a line of sales against time, and a bubble view relating sales to unemployment and other indicators.</li>
+        </ol>
+      </section>
+
+      <section id="findings">
+        <h2>Key findings</h2>
+        <ol class="findings">
+          <li><b>The distribution is extremely skewed.</b> In 2013, <b>178 of the 195</b> source countries sent fewer than <b>3,413</b> people to Canada, so a summary that quotes only the average hides almost the entire distribution &mdash; which is why a histogram, not a mean, is the honest first chart.</li>
+          <li><b>Five countries supply a large share of arrivals.</b> Total arrivals across 1980&ndash;2013 are led by <b>India (691,904)</b>, <b>China (659,962)</b>, the <b>United Kingdom (551,500)</b>, the <b>Philippines (511,391)</b> and <b>Pakistan (241,600)</b> &mdash; a ranking that a single horizontal bar chart communicates in one glance.</li>
+          <li><b>Continental averages differ by more than an order of magnitude.</b> Mean annual arrivals are <b>120,571</b> from Northern America, <b>67,710</b> from Asia and <b>3,941</b> from Oceania, so any continent-level comparison has to show the spread as well as the mean.</li>
+          <li><b>Volume grew substantially over three decades.</b> Total arrivals rise from <b>99,137</b> in 1980 to <b>257,537</b> in 2013, a trend the linear fit captures in direction but not in every year &mdash; the year-by-year line stays the better evidence, and the fitted line only summarises it.</li>
+          <li><b>Recessions coincide with weaker sales.</b> In the 2,112-row automobile dataset, recession months are <b>22.4%</b> of the series and mean monthly sales are <b>3,164.16</b> (peak <b>65,645</b>); sales fall once unemployment moves above roughly 3%, and the pattern is clearest when the recession and non-recession groups are shown side by side.</li>
+        </ol>
+      </section>
+
+      <section id="figures">
+        <h2>Representative figures</h2>
+        <p>Three outputs of the notebooks, exported to <code>figures/assignment02/</code> in the project repository and copied into <code>assets/assignment2/images/</code> here.</p>
+        <div class="figs two">
+          <figure class="fig">
+            <img src="assets/assignment2/images/a2_m02_top15_immigration_countries_1980_2013.png" alt="Bar chart of the top 15 source countries of immigration to Canada, 1980 to 2013">
+            <figcaption>Module 02 &mdash; top 15 source countries by total arrivals, 1980&ndash;2013. India leads at 691,904.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/assignment2/images/a2_m02_total_immigration_trend_regression.png" alt="Line chart of total immigration to Canada with a fitted regression line">
+            <figcaption>Module 02 &mdash; total arrivals per year with a fitted regression line: direction is captured, individual years are not.</figcaption>
+          </figure>
+        </div>
+        <div class="figs" style="margin-top:12px">
+          <figure class="fig">
+            <img src="assets/assignment2/images/a2_m05_automobile_sales_by_year.png" alt="Line chart of automobile sales per year with recession periods marked">
+            <figcaption>Module 05 final project &mdash; automobile sales over time with recession periods marked; recession months are 22.4% of the series.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="limitations">
+        <h2>Limitations</h2>
+        <ul class="feedback-list">
+          <li>The immigration data stops at 2013, so nothing here describes recent migration policy changes, and cohort composition is not observable from country totals.</li>
+          <li>Correlation is not causation: the recession analysis shows association between recession indicators and lower sales, not an isolated causal effect.</li>
+          <li>The Dash work is exercised on a 500-row sample so callbacks stay responsive; it demonstrates the interaction pattern, not production-scale performance.</li>
+          <li>Word clouds and waffle charts trade precision for impression. They are used to show composition, and every number quoted from them is also reported in a table or a precise chart.</li>
+          <li>Module 04 Lab01 (roughly 94 MB) was too large for this repository, so the Plotly and Dash chain starts at Lab02; the original complete course repository is linked in the project README.</li>
+        </ul>
+      </section>
+
+      <section id="reproduce">
+        <h2>How to reproduce</h2>
+        <p>The twelve notebooks are grouped by module. Run them in this order; each Assignment 02 notebook must be run from <strong>its own module directory</strong>, because the relative data paths are resolved from there.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>Order</th><th>Notebook path</th><th>What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>notebooks/assignment02/module01_dataframes_and_line_plots/A2_Module01_Lab01_DataLoading.ipynb</code></td><td>Load the immigration data and inspect its structure</td></tr>
+            <tr><td>2</td><td><code>.../module01_dataframes_and_line_plots/A2_Module01_Lab02_LineCharts.ipynb</code></td><td>Line and area charts of arrivals over time</td></tr>
+            <tr><td>3</td><td><code>.../module02_plot_types/A2_Module02_Lab01_PlotTypes.ipynb</code></td><td>Bar, scatter, histogram and box families</td></tr>
+            <tr><td>4</td><td><code>.../module02_plot_types/A2_Module02_Lab02_Statistics.ipynb</code></td><td>Distribution and summary statistics, including the 178/195 tail</td></tr>
+            <tr><td>5</td><td><code>.../module02_plot_types/A2_Module02_Lab03_TimeTrends.ipynb</code></td><td>Time-trend charts and the fitted regression line</td></tr>
+            <tr><td>6</td><td><code>.../module03_waffle_wordcloud_folium/A2_Module03_Lab01_WaffleWordcloud.ipynb</code></td><td>Waffle charts and word clouds for proportional composition</td></tr>
+            <tr><td>7</td><td><code>.../module03_waffle_wordcloud_folium/A2_Module03_Lab02_FoliumMaps.ipynb</code></td><td>Folium choropleths and markers for the geographic view</td></tr>
+            <tr><td>8</td><td><code>.../module04_plotly_dash/A2_Module04_Lab02_PlotlySetup.ipynb</code></td><td>First Plotly figures on the airline data</td></tr>
+            <tr><td>9</td><td><code>.../module04_plotly_dash/A2_Module04_Lab03_DashInteractivity.ipynb</code></td><td>Dash layout with callbacks driven by the year input</td></tr>
+            <tr><td>10</td><td><code>.../module04_plotly_dash/A2_Module04_Lab04_DashDelayCharts.ipynb</code></td><td>Delayed loading and additional chart panels</td></tr>
+            <tr><td>11</td><td><code>.../module05_final_project/A2_Module05_Lab01_AutomobileSales.ipynb</code></td><td>Final project: automobile sales during recession periods</td></tr>
+            <tr><td>12</td><td><code>.../module05_practice_wildfire/A2_Module05_Lab01_Wildfires.ipynb</code></td><td>Practice: wildfire counts by Australian state</td></tr>
+          </tbody>
+        </table>
+        <ol class="steps-ol">
+          <li><code>git clone https://github.com/FongChinWai-Vivi/data-science-project.git</code> and enter the folder.</li>
+          <li>Create and activate a virtual environment, then <code>pip install -r requirements.txt</code>.</li>
+          <li>Change into the module directory of the notebook you want to run (for example <code>notebooks/assignment02/module05_final_project</code>) and start Jupyter there.</li>
+          <li>Run the notebook top to bottom. The Dash notebooks render inside the notebook; nothing needs to be deployed.</li>
+        </ol>
+      </section>
+
+      <section id="contribution">
+        <h2>My contribution</h2>
+        <p>Assignment 02 was submitted with <strong>Fong Hoi Lam (mc654953)</strong> as <strong>Pair 08</strong>. The repository records that both members reproduced the complete notebook set independently, and the notebooks in this repository are the ones I wrote and ran:</p>
+        <ul class="feedback-list">
+          <li>Built the reshape step that turns the wide 1980&ndash;2013 table into a long format, which every later notebook reuses instead of repeating the transformation.</li>
+          <li>Wrote the chart-family labs and chose the chart for each question &mdash; histogram for the skewed distribution, horizontal bars for the country ranking, continent-level comparison that shows spread rather than a bare mean.</li>
+          <li>Implemented the Plotly to Dash progression, including the year-driven callback and the delayed-loading chart panel, and validated the callback at 2010 and 2019.</li>
+          <li>Delivered the Module 05 automobile-sales final project, including the recession grouping, the sales-over-time line and the unemployment relationship.</li>
+        </ul>
+        <ul class="files">
+          <li><span class="lbl">Repository</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project" target="_blank" rel="noopener">github.com/FongChinWai-Vivi/data-science-project</a></li>
+          <li><span class="lbl">Notebooks</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project/tree/main/notebooks/assignment02" target="_blank" rel="noopener">data-science-project / notebooks / assignment02</a></li>
+          <li><span class="lbl">Figures</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project/tree/main/figures/assignment02" target="_blank" rel="noopener">data-science-project / figures / assignment02</a></li>
+          <li><span class="lbl">Live site</span> <a href="https://fongchinwai-vivi.github.io/data-science-project/" target="_blank" rel="noopener">fongchinwai-vivi.github.io/data-science-project/</a></li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation">
+        <div class="side">
+          <a class="btn" href="assignment01.html">&larr; Regression Analysis</a>
+        </div>
+        <div class="side">
+          <a class="btn btn-primary" href="macau-transport.html">Next: Macau Transport &rarr;</a>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <span>&copy; 2026 Fong Chin Wai (Vivi) &middot; mc653748 &middot; <a href="mailto:mc65374@um.edu.mo">mc65374@um.edu.mo</a></span>
+    <span>CISC7204 Data Science Practice (2026-1) &middot; Practice 9 &middot; Built with GitHub Pages</span>
+  </div>
+</footer>
+
+</body>
+</html>

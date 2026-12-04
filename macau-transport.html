@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Macau's Transport Keeping Up With Its Visitors? | Fong Chin Wai (Vivi)</title>
+<meta name="description" content="Preliminary project for CISC7204, Class E Team 01: joining visitor arrival demand with public bus route and stop coverage across Macau's districts and hours of the day.">
+<meta name="author" content="Fong Chin Wai (Vivi)">
+<meta name="theme-color" content="#1B4F72">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 31 14 9l7 17 5-12 9 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="9" r="2.5" fill="currentColor"/><circle cx="21" cy="26" r="2.5" fill="currentColor"/></svg>
+      <span>Fong Chin Wai (Vivi) / Data Science</span>
+    </a>
+    <div class="navlinks">
+      <a href="index.html#work">Work</a>
+      <a class="hide-sm" href="assignment01.html">Assignment 01</a>
+      <a class="hide-sm" href="assignment02.html">Assignment 02</a>
+      <a class="hide-sm" href="macau-transport.html" aria-current="page">Macau Transport</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#ai">AI &amp; Feedback</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="detail-hero">
+    <div class="container">
+      <p class="crumb"><a href="index.html">&larr; Portfolio home</a></p>
+      <p class="eyebrow">Preliminary project &middot; Class E Team 01 &middot; Team work</p>
+      <h1>Is Macau's Transport Keeping Up With Its Visitors?</h1>
+      <p class="lede">A district-level and hour-level comparison between the demand created by visitor arrivals and hotel occupancy, and the supply offered by the public bus network's route and stop coverage. The answer is not &ldquo;not enough buses&rdquo; &mdash; it is &ldquo;enough buses, in the wrong place at the wrong hour&rdquo;.</p>
+      <ul class="meta-row">
+        <li><b>Role</b> Team member &mdash; Class E Team 01</li>
+        <li><b>Tools</b> Python, pandas, GeoPandas, Matplotlib, Folium</li>
+        <li><b>Unit of analysis</b> District &times; hour of day</li>
+        <li><b>Status</b> Completed</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="container">
+
+      <section id="question">
+        <h2>Research question</h2>
+        <p>Does the supply of Macau's public transport network match the demand created by visitor arrivals, and does the match hold at the resolution that matters &mdash; the district and the hour of the day?</p>
+        <p>Macau is small enough that a city-wide average hides the problem. Visitors concentrate in a handful of districts and in a narrow band of hours, while a bus network is planned around stops and routes. The study therefore measures supply and demand on the same grid &mdash; district by hour &mdash; and reports the ratio between them instead of a single city-wide figure.</p>
+      </section>
+
+      <section id="data">
+        <h2>Datasets and permissions</h2>
+        <p>The project joins two public datasets on the same district and hour keys. Neither contains personal records: both are aggregate or infrastructure-level data.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>Dataset</th><th>Content used</th><th>Source and permission</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Visitor arrival and hotel occupancy data</td>
+              <td>Visitor volume and hourly arrival patterns, with hotel occupancy as a proxy for overnight demand, aggregated by district</td>
+              <td>Public Macau tourism statistics supplied for the course project. Aggregate counts only, no individual records.</td>
+            </tr>
+            <tr>
+              <td>Public bus route and stop data</td>
+              <td>Bus stop locations and the routes serving them, used to derive stop and route coverage per district and departures per hour</td>
+              <td>Public transport open data, used under its open-data terms. Infrastructure data, no personal records.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Because both inputs are district-level aggregates, the analysis can say where and when capacity and demand diverge; it cannot identify individual passengers, and it deliberately does not attempt to.</p>
+      </section>
+
+      <section id="method">
+        <h2>Methods and tools</h2>
+        <p>Environment: Python with pandas for joining and aggregation, GeoPandas and Folium for the spatial layer, and Matplotlib for the submitted figures.</p>
+        <ol class="steps-ol">
+          <li><strong>Clean and align.</strong> Bring visitor and bus data into a common district key and a common hour key, so that every later comparison is made on identical units rather than on mismatched city totals.</li>
+          <li><strong>Measure supply.</strong> Treat stop and route coverage per district as the observable proxy for bus capacity, and count departures by hour of day.</li>
+          <li><strong>Estimate demand.</strong> Derive demand from visitor volume and hourly arrival patterns, using hotel occupancy as a second signal for stay-over demand.</li>
+          <li><strong>Compare on the grid.</strong> Compute a supply-demand ratio for each district, then plot demand against departures across the day to expose the timing gap.</li>
+        </ol>
+      </section>
+
+      <section id="findings">
+        <h2>Key findings</h2>
+        <ol class="findings">
+          <li><b>Capacity is concentrated on the Peninsula, not where visitors increasingly stay.</b> The supply-demand ratio is <b>1.577</b> on the Peninsula but only <b>0.507</b> in Taipa &amp; Cotai &mdash; the zone with the heaviest new hotel and resort demand runs at roughly half the coverage per unit of demand.</li>
+          <li><b>Coloane is over-covered relative to its demand.</b> Its ratio of <b>2.988</b> is the highest of the three zones, giving a spread of roughly six times between the best- and worst-served zone. The mismatch is structural across zones, not a uniform city-wide shortfall.</li>
+          <li><b>Supply and demand peak at different hours.</b> Visitor demand peaks around <b>16:00</b>, while bus departures peak around <b>08:00</b> &mdash; an eight-hour offset in which capacity is delivered before the demand it should serve.</li>
+          <li><b>Pressure concentrates in specific districts and hours.</b> Mapping demand against stop coverage shows the divergence clustered in a few districts rather than spread evenly, which is what makes a targeted fix &mdash; re-timing departures in those districts &mdash; a cheaper option than a network-wide increase.</li>
+        </ol>
+      </section>
+
+      <section id="figures">
+        <h2>Representative figures</h2>
+        <p>Two figures submitted with the proposal, exported to <code>assets/project/images/</code> in this repository.</p>
+        <div class="figs two">
+          <figure class="fig">
+            <img src="assets/project/images/fig1_supply_demand_match.png" alt="Supply and demand matching chart across the three zones of Macau">
+            <figcaption>Figure 1 &mdash; supply against demand by zone: Peninsula 1.577, Taipa &amp; Cotai 0.507, Coloane 2.988.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/project/images/fig2_district_event_shuttle.png" alt="District-level view of demand peaks and event shuttle coverage">
+            <figcaption>Figure 2 &mdash; district-level view of where demand peaks coincide with event shuttle coverage.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="limitations">
+        <h2>Limitations</h2>
+        <ul class="feedback-list">
+          <li>The ratio uses observed stop and route coverage as a proxy for capacity. It does not model actual bus frequency, vehicle size, crowding or waiting time.</li>
+          <li>A district that looks well supplied can still be congested at peak hours, so the ratio is a screening signal, not a congestion measure.</li>
+          <li>Demand is derived from visitor arrivals and hotel occupancy; residents' trips are not modelled, so the ratio describes visitor pressure only.</li>
+          <li>The study is a preliminary project on one city and one network, so the ratios describe Macau in this period rather than a general rule about tourism transport.</li>
+        </ul>
+      </section>
+
+      <section id="reproduce">
+        <h2>How to reproduce</h2>
+        <p>The project is hosted in the team organisation repository, which is the canonical copy and holds the notebooks, the raw data and the exported figures. Reproduce it in this order, and follow the filenames listed in the repository README, since this portfolio does not vendor a duplicate of the team repository:</p>
+        <table class="kv">
+          <thead>
+            <tr><th>Order</th><th>Notebook role</th><th>What it produces</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Data cleaning and verification</td><td>Validated visitor, hotel occupancy and bus stop/route tables with a shared district key</td></tr>
+            <tr><td>2</td><td>District-level aggregation</td><td>Stop and route coverage per district, the numerator of the supply-demand ratio</td></tr>
+            <tr><td>3</td><td>Hourly demand pattern</td><td>Visitor demand by hour of day, and departures by hour, for the timing comparison</td></tr>
+            <tr><td>4</td><td>Ratio and figure export</td><td>The zone-level ratios and the two figures shown above</td></tr>
+          </tbody>
+        </table>
+        <ol class="steps-ol">
+          <li>Clone the team repository: <code>git clone https://github.com/CISC7204-ClassE-Team01/Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao.git</code></li>
+          <li>Create a virtual environment and install the dependencies listed in the repository (pandas, GeoPandas, Folium, Matplotlib).</li>
+          <li>Run the notebooks from the repository root so that the shared data paths resolve, following the top-to-bottom order of the README.</li>
+          <li>Compare the regenerated ratios with the values reported above: 1.577 (Peninsula), 0.507 (Taipa &amp; Cotai), 2.988 (Coloane).</li>
+        </ol>
+      </section>
+
+      <section id="contribution">
+        <h2>My contribution</h2>
+        <p>This is team work. I am a member of <strong>Class E Team 01</strong>, and the repository is hosted by the team organisation <a href="https://github.com/CISC7204-ClassE-Team01" target="_blank" rel="noopener">CISC7204-ClassE-Team01</a>. My part:</p>
+        <ul class="feedback-list">
+          <li>Wrote the data verification notebook that checks both inputs before they are joined &mdash; district key consistency, duplicate stops, missing hours &mdash; so that a mismatch in the ratio could be attributed to supply and demand rather than to a broken join.</li>
+          <li>Built the district-level and hour-level matching tables that the supply-demand ratios are computed from, including the alignment that makes the 16:00 demand peak and the 08:00 departure peak directly comparable.</li>
+          <li>Produced the two submitted figures &mdash; the zone-level supply-demand comparison and the district-level event shuttle view &mdash; and contributed the write-up of the ratio interpretation and its limits.</li>
+          <li>Argued for reporting the ratio per zone with its limitation stated, rather than a single city-wide number, because the six-fold spread is the finding.</li>
+        </ul>
+        <ul class="files">
+          <li><span class="lbl">Repository</span> <a href="https://github.com/CISC7204-ClassE-Team01/Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao" target="_blank" rel="noopener">CISC7204-ClassE-Team01 / Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao</a></li>
+          <li><span class="lbl">Organisation</span> <a href="https://github.com/CISC7204-ClassE-Team01" target="_blank" rel="noopener">github.com/CISC7204-ClassE-Team01</a></li>
+          <li><span class="lbl">Course project</span> Preliminary project for CISC7204 Data Science Practice, Class E Team 01</li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation">
+        <div class="side">
+          <a class="btn" href="assignment02.html">&larr; Data Visualization Toolkit</a>
+        </div>
+        <div class="side">
+          <a class="btn btn-primary" href="index.html#work">Back to all projects &rarr;</a>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <span>&copy; 2026 Fong Chin Wai (Vivi) &middot; mc653748 &middot; <a href="mailto:mc65374@um.edu.mo">mc65374@um.edu.mo</a></span>
+    <span>CISC7204 Data Science Practice (2026-1) &middot; Practice 9 &middot; Built with GitHub Pages</span>
+  </div>
+</footer>
+
+</body>
+</html>
