@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fong Chin Wai (Vivi) — Data Science Portfolio | CISC7204</title>
-<meta name="description" content="Data science portfolio of Fong Chin Wai (Vivi), MSc Data Science (Artificial Intelligence Applications) student at the University of Macau. Coursework from CISC7204 Data Science Practice: regression pipelines and visual analytics.">
+<meta name="description" content="Data science portfolio of Fong Chin Wai (Vivi), MSc Data Science (Artificial Intelligence Applications) student at the University of Macau. Coursework from CISC7204 Data Science Practice: regression pipelines, visual analytics and interactive dashboards.">
 <meta name="author" content="Fong Chin Wai (Vivi)">
 <meta name="theme-color" content="#1B4F72">
 <meta property="og:title" content="Fong Chin Wai (Vivi) — Data Science Portfolio">
-<meta property="og:description" content="Selected work from CISC7204 Data Science Practice: a full regression pipeline and a visitor-demand study for Macau.">
+<meta property="og:description" content="Selected work from CISC7204 Data Science Practice: a full regression pipeline, a visitor-demand study for Macau, and a data visualization toolkit.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +107,13 @@ dl.case-dl dd{margin:4px 0 0}
 figure{margin:0}
 .figs{display:grid;gap:12px}
 .figs.two{grid-template-columns:1fr 1fr}
+.figs.three{grid-template-columns:1fr 1fr 1fr}
+.ai-block{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.ai-block p:last-child{margin-bottom:0}
+.ai-lang{margin:0 0 .9rem}
+.ai-lang .tagline{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:4px}
+.feedback-list{margin:0 0 1rem;padding-left:1.2rem;font-size:.93rem}
+.feedback-list li{margin-bottom:.45rem}
 .fig{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .fig img{border-bottom:1px solid var(--line-soft);width:100%}
 .fig figcaption{font-size:.79rem;color:var(--ink-soft);padding:9px 11px;line-height:1.5}
@@ -142,6 +149,7 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
   .hero-grid{grid-template-columns:1fr;gap:32px;padding:46px 0}
   .case-grid,.case-grid.wide-text,.two-col,.sec-head{grid-template-columns:1fr;gap:24px}
   .steps{grid-template-columns:1fr 1fr}
+  .figs.three{grid-template-columns:1fr 1fr}
 }
 @media (max-width:620px){
   body{font-size:16px}
@@ -150,6 +158,7 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
   section{padding:46px 0}
   .case{padding:22px 18px}
   .steps,.figs.two{grid-template-columns:1fr}
+  .figs.three{grid-template-columns:1fr}
   .files .lbl{display:block;min-width:0}
 }
 @media print{
@@ -177,6 +186,7 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
       <a href="#work">Selected Work</a>
       <a class="hide-sm" href="#approach">Approach</a>
       <a class="hide-sm" href="#about">About</a>
+      <a class="hide-sm" href="#ai">AI &amp; Feedback</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -189,7 +199,7 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
       <div>
         <p class="eyebrow">Data wrangling &middot; Regression modelling &middot; Visual analytics</p>
         <h1>I turn messy data into decisions I can defend.</h1>
-        <p class="lede">I am Vivi, a master's student in Data Science (Artificial Intelligence Applications) at the University of Macau (ID mc653748). This portfolio collects the work I produced for <strong>CISC7204 Data Science Practice</strong>: a full regression pipeline for pricing prediction, and a study of how visitor demand lines up with bus capacity in Macau.</p>
+        <p class="lede">I am Vivi, a master's student in Data Science (Artificial Intelligence Applications) at the University of Macau (ID mc653748). This portfolio collects the work I produced for <strong>CISC7204 Data Science Practice</strong>: a full regression pipeline for pricing prediction, a study of how visitor demand lines up with bus capacity in Macau, and a data visualization toolkit that runs from static chart families to interactive Dash dashboards.</p>
         <p class="chip"><span class="dot"></span>CISC7204 Data Science Practice (2026-1) &middot; Macau</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#work">View selected work</a>
@@ -211,9 +221,9 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
       <div class="sec-head">
         <div>
           <p class="eyebrow">Selected work</p>
-          <h2>Two projects, each with a question and an artifact.</h2>
+          <h2>Three projects, each with a question and an artifact.</h2>
         </div>
-        <p>Every case below states the problem, the method, the result and the deliverable, and links to the repository behind it. All analyses were produced for CISC7204 Data Science Practice.</p>
+        <p>Every case below states the problem, the method, the result, the limitation and the deliverable, and links to the repository behind it. All analyses were produced for CISC7204 Data Science Practice.</p>
       </div>
 
       <div class="cases">
@@ -290,7 +300,7 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
               </dl>
               <ul class="tags"><li>Panel data</li><li>Zone-hour matching</li><li>Share &amp; gap analysis</li><li>Data verification</li><li>Policy recommendation</li></ul>
               <ul class="files">
-                <li><span class="lbl">Repository</span> <a href="https://github.com/FongChinWai-Vivi/CISC7204-MC653748-2026GitHub" target="_blank" rel="noopener">github.com/FongChinWai-Vivi/CISC7204-MC653748-2026GitHub</a></li>
+                <li><span class="lbl">Repository</span> <a href="https://github.com/CISC7204-ClassE-Team01/Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao" target="_blank" rel="noopener">github.com/CISC7204-ClassE-Team01/Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao</a></li>
                 <li><span class="lbl">Status</span> completed</li>
               </ul>
             </div>
@@ -304,6 +314,54 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
                 <figcaption>Figure 2 &mdash; how visitors distribute across districts, and what event and shuttle services add on top of the scheduled network.</figcaption>
               </figure>
               <div class="metric"><strong>0.507</strong><span>supply-demand ratio in Taipa &amp; Cotai, against 1.577 on the Peninsula</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="case" id="case-03">
+          <div class="case-head">
+            <div class="case-index">03</div>
+            <div>
+              <p class="case-kicker">Assignment 02 &middot; Visualisation and interactivity</p>
+              <h3>Data Visualization Toolkit</h3>
+            </div>
+          </div>
+          <div class="case-grid wide-text">
+            <div>
+              <dl class="case-dl">
+                <dt>Problem</dt>
+                <dd>Which chart type answers which question, and does adding interactivity change what a reader can ask of the same data?</dd>
+                <dt>Method</dt>
+                <dd>Twelve notebooks built on one immigration dataset of 195 countries over 1980&ndash;2013, so each new chart family is judged on identical data: line and area charts, histograms with explicit bin edges, horizontal and grouped bars, pie charts, box plots, scatter and bubble plots, waffle charts, word clouds, Folium marker clusters and choropleths. The work then moves to interactive Plotly and Dash dashboards on airline, automobile and wildfire data. Media output that has no static form &mdash; Folium maps and the running Dash app &mdash; is described rather than embedded.</dd>
+                <dt>Result</dt>
+                <dd>Long-run immigration is highly concentrated: India (<strong>691,904</strong>), China (<strong>659,962</strong>), the United Kingdom (<strong>551,500</strong>), the Philippines (<strong>511,391</strong>) and Pakistan (<strong>241,600</strong>) hold the top five totals, and <strong>178 of 195</strong> countries sent fewer than 3,413 people in 2013. Annual totals rose from <strong>99,137</strong> in 1980 to <strong>257,537</strong> in 2013 while staying volatile: a linear fit extrapolated <strong>291,310</strong> for 2015 against an actual <strong>271,845</strong>, about a <strong>7%</strong> error. In the automobile dashboard, recession periods are <strong>22.4%</strong> of records and sales fall sharply once unemployment passes 3%. In the wildfire data, vegetation-fire pixels concentrate in the Northern Territory (<strong>34.13%</strong>) and Western Australia (<strong>32.37%</strong>), then Queensland (<strong>22.12%</strong>).</dd>
+                <dt>Deliverable</dt>
+                <dd>Twelve notebooks across six module folders, their input CSVs plus the word-cloud text and GeoJSON files, and three exported figures. One lab is omitted from this portfolio copy because its input file is too large for a GitHub repository; it remains in the original course repository linked below.</dd>
+                <dt>Limitation</dt>
+                <dd>The immigration series covers a single receiving country, so the concentration result describes Canada rather than global migration. Linear extrapolation fits a noisy annual series only approximately, as the 7% error in 2015 shows, and Folium or Dash output cannot be captured as a static figure inside a notebook.</dd>
+              </dl>
+              <ul class="tags"><li>Matplotlib</li><li>Seaborn</li><li>Plotly</li><li>Dash</li><li>Folium</li><li>Chart selection</li></ul>
+              <ul class="files">
+                <li><span class="lbl">Repository</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project/tree/main/notebooks/assignment02" target="_blank" rel="noopener">data-science-project / notebooks / assignment02</a></li>
+                <li><span class="lbl">Original repo</span> <a href="https://github.com/FongChinWai-Vivi/CISC7204-MC653748-2026GitHub" target="_blank" rel="noopener">github.com/FongChinWai-Vivi/CISC7204-MC653748-2026GitHub</a></li>
+                <li><span class="lbl">Status</span> completed</li>
+              </ul>
+            </div>
+            <div class="figs">
+              <figure class="fig">
+                <img src="assets/assignment2/images/a2_m02_top15_immigration_countries_1980_2013.png" alt="Horizontal bar chart of the top 15 source countries of immigration to Canada, total 1980 to 2013">
+                <figcaption>Top 15 source countries by total intake, 1980&ndash;2013 &mdash; a horizontal bar keeps 15 ranked labels readable.</figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="assets/assignment2/images/a2_m02_total_immigration_trend_regression.png" alt="Scatter plot of annual total immigration with a fitted linear regression line">
+                <figcaption>Annual totals with a fitted linear trend: the direction is clear, the year-to-year swings are not explained.</figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="assets/assignment2/images/a2_m05_automobile_sales_by_year.png" alt="Line chart of automobile sales by year with recession windows annotated">
+                <figcaption>Automobile sales by year with recession windows marked &mdash; the annotation does the work the line alone cannot.</figcaption>
+              </figure>
+              <div class="metric"><strong>178 / 195</strong><span>countries sent fewer than 3,413 people to Canada in 2013</span></div>
             </div>
           </div>
         </article>
@@ -379,7 +437,37 @@ footer.site .container{display:flex;justify-content:space-between;gap:18px;flex-
     </div>
   </section>
 
-  <section class="alt" id="contact">
+  <section class="alt" id="ai">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">AI assistance and feedback</p>
+          <h2>What was mine, and what I changed.</h2>
+        </div>
+        <p>Two statements belong next to any graded work: which tool touched it, and what happened after the first review. Both are recorded here in the same place a reader would look for the method.</p>
+      </div>
+      <div class="two-col">
+        <div class="ai-block">
+          <h3>AI assistance disclosure</h3>
+          <p class="ai-lang"><span class="tagline">Statement as submitted</span><br>仅使用 Google Chrome 浏览器中的 DeepSeek，用于措辞润色、重构重复绘图代码与解释报错，所有数字、图表与结论均由本人运行本仓库 notebook 得到，未使用其他生成式 AI 工具</p>
+          <p>Only DeepSeek inside the Google Chrome browser was used, for wording polish, for refactoring repeated plotting code and for explaining error messages. Every number, chart and conclusion on this page was produced by running these notebooks myself, and no other generative AI tool was used.</p>
+          <p>Charts are outputs of the notebooks; the code that produced them, the datasets they read and the figures they export all sit in the linked repositories.</p>
+        </div>
+        <div class="ai-block">
+          <h3>Feedback and improvement</h3>
+          <p>Review feedback on the earlier version of this portfolio asked for three changes, and all three are now in place across the cases above:</p>
+          <ol class="feedback-list">
+            <li>Every case states an explicit <strong>Limitation</strong>, not only a result.</li>
+            <li>The regression case names the specific evidence behind its claims instead of describing an improvement in general terms.</li>
+            <li>Each case links to the repository that holds its notebooks and figures, so a reader can reproduce the artifact rather than trust the summary.</li>
+          </ol>
+          <p>Planned next: add a fourth case built on a deployed multi-page dashboard, replace mean imputation with median or model-based imputation in the regression pipeline, and add a short note to each case explaining which chart type was rejected and why.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
     <div class="container">
       <div class="two-col">
         <div>
