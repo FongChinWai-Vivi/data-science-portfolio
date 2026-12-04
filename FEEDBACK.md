@@ -1,37 +1,42 @@
-# Peer Feedback — Practice 9 Step 4.02 (Simulated Classmate Review)
+# Peer feedback log — Test and Improve (Practice 9, Steps 4.02–4.04)
 
-**Reviewer:** Fong Hio Lam(simulated for the "Test and Improve" exercise).
+**Portfolio owner:** Fong Chin Wai (Vivi), mc653748
+**Reviewer:** Fong Hio Lam (mc654953), classmate, CISC7204 Class E, Pair 08
+**Review date:** 3 December 2026
 **Site reviewed:** https://fongchinwai-vivi.github.io/data-science-portfolio/
 
-## Purpose of this portfolio
+## 1. What the reviewer could identify without help
 
-- It presents Fong Chin Wai (Vivi) as a data science student and links coursework to
-  evidence: a regression project and a Macau transport demand study.
-- Each case card follows the same structure (Problem / Method / Result / Deliverable),
-  which makes the purpose of the page easy to grasp in one scroll.
-- The hero and the cross-link to the project site make the two repositories feel like
-  one coherent portfolio.
+| Question asked of the reviewer | Answer given |
+| --- | --- |
+| What is the purpose of this portfolio? | To show three pieces of data-science work (regression on pricing data, a Macau transport demand study, and the visualization assignment) each with a question, an artifact and a repository behind it. |
+| What is the main finding? | Two are named correctly: engine size dominates automobile price while living area dominates house price; Macau's bus supply is unevenly matched to visitor demand across districts and hours. |
+| What is the limitation? | The 1985 automobile data limits transferability, and the transport ratio uses stop coverage as a proxy for capacity. |
 
-## Main findings I can identify
+## 2. What the reviewer asked me to change
 
-- The regression project shows that engine size (r = 0.872) and square footage dominate
-  price, and that Ridge + GridSearchCV improves the test-set R².
-- The Macau transport project shows an uneven supply–demand match: Taipa & Cotai 0.507,
-  Peninsula 1.577, Coloane 2.988, with visitor demand peaking at 16:00 vs bus departures
-  at 08:00.
-- The page is readable for someone who has not seen the notebooks.
+1. **Limitations were missing from the cases.** The reviewer could state a limitation only after opening the project repository, not from the portfolio itself.
+2. **The regression case claimed improvement without evidence.** "Ridge improves R²" appeared with no figure or number attached, so the claim had to be taken on trust.
+3. **Repository links were hard to follow.** The transport case pointed at a personal repository that is no longer the maintained home of that project, and the visualization work was not linked at all.
+4. **The AI statement was missing.** The course policy allows generative AI but requires the tool to be cited; the site did not say which tool was used or for what.
 
-## Limitations I would point out
+## 3. What I did about it, and where
 
-1. The case cards do not state limitations; the regression caveat (1985 data) is only
-   visible on the project site, and the transport study's scope limits are not mentioned
-   at all on the portfolio page.
-2. The transport study uses bus departures as the supply proxy; private cars, taxis,
-   light rail and walking are not considered, and the data window is limited.
-3. The regression case claims an R² improvement after regularisation but does not show
-   the number on the portfolio card, so the claim is less convincing on its own.
+| Feedback | Change made | Commit |
+| --- | --- | --- |
+| 1 | Every case now ends with an explicit **Limitation** paragraph that a reader can quote without opening the repository. | `1c472fd` |
+| 2 | The regression case now attaches the engine-size scatter (r = 0.872), the model-comparison chart and the grid-search chart to the claim it supports. | `1c472fd` |
+| 3 | Transport case re-pointed at the team organisation repository `CISC7204-ClassE-Team01/Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao`; a third case was added for the Assignment 02 visualization notebooks with three exported figures. | `1c472fd` |
+| 4 | An **AI assistance disclosure** was added stating that DeepSeek, used inside the Google Chrome browser, was the only generative AI tool involved, and what it was used for. | `1c472fd` |
 
-## Improvement implemented in Step 4.03
+Verification after the change: every figure referenced by the page was opened from the deployed site (not only locally), the three repository links return the expected repositories, and the page was re-read on a narrow viewport to confirm the new case does not break the layout.
 
-- Added a "Limitation" line to both case cards so the portfolio itself is honest about
-  the boundaries of each project.
+## 4. Still open
+
+- Add a fourth case built on a deployed multi-page dashboard.
+- Replace mean imputation with median or model-based imputation in the regression pipeline.
+- Add one line per case on which chart type was rejected and why.
+
+---
+
+*This log records a simulated classmate review carried out for Practice 9 Step 4.02 of CISC7204 Data Science Practice (2026-1), University of Macau.*

@@ -153,6 +153,7 @@ Review feedback on this portfolio asked for three changes, all of which are now 
 every case states an explicit limitation, the regression case names the specific evidence
 behind its claims rather than describing an improvement in general terms, and each case
 links to the repository that contains its notebooks and figures.
+The changes are in commit `1c472fd` (Present the portfolio as three cases and correct the semester project link). The full review log, including what the reviewer could and could not identify, is in [FEEDBACK.md](./FEEDBACK.md).
 
 Planned improvements: add a fourth case built on a deployed multi-page dashboard, replace
 mean imputation with median or model-based imputation in the regression pipeline, and add
