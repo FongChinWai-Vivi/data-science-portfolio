@@ -75,7 +75,7 @@ section.alt{background:var(--tint);border-top:1px solid var(--line-soft);border-
 .sec-head p{color:var(--ink-soft);margin:0}
 
 /* ---------- project cards (hub) ---------- */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:8px}
 a.proj-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;color:inherit;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
 a.proj-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 2px 4px rgba(27,79,114,.08),0 16px 38px rgba(27,79,114,.13)}
 .proj-card .thumb{border-bottom:1px solid var(--line-soft);background:#F4FAFF}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fong Chin Wai (Vivi) — Data Science Portfolio | CISC7204</title>
-<meta name="description" content="Data science portfolio of Fong Chin Wai (Vivi), MSc Data Science (Artificial Intelligence Applications) student at the University of Macau. Three projects from CISC7204 Data Science Practice: a regression pipeline, a data visualization toolkit, and a Macau transport demand study.">
+<meta name="description" content="Data science portfolio of Fong Chin Wai (Vivi), MSc Data Science (Artificial Intelligence Applications) student at the University of Macau. Four projects from CISC7204 Data Science Practice: the semester project on Macao visitor arrivals, hotel occupancy and bus ridership, a regression pipeline, a data visualization toolkit, and the earlier Macau transport preliminary study.">
 <meta name="author" content="Fong Chin Wai (Vivi)">
 <meta name="theme-color" content="#1B4F72">
 <meta property="og:title" content="Fong Chin Wai (Vivi) — Data Science Portfolio">
@@ -28,7 +28,8 @@
       <a href="index.html#work" aria-current="page">Work</a>
       <a class="hide-sm" href="assignment01.html">Assignment 01</a>
       <a class="hide-sm" href="assignment02.html">Assignment 02</a>
-      <a class="hide-sm" href="macau-transport.html">Macau Transport</a>
+      <a class="hide-sm" href="semester-project.html">Semester Project</a>
+      <a class="hide-sm" href="macau-transport.html">Preliminary</a>
       <a href="index.html#about">About</a>
       <a href="index.html#ai">AI &amp; Feedback</a>
       <a href="index.html#contact">Contact</a>
@@ -46,7 +47,7 @@
         <p class="lede">I am Vivi, a master's student in Data Science (Artificial Intelligence Applications) at the University of Macau (ID mc653748). This portfolio collects the work I produced for <strong>CISC7204 Data Science Practice</strong>: a full regression pipeline for pricing prediction, a data visualization toolkit that runs from static chart families to interactive Dash dashboards, and a study of how visitor demand lines up with bus capacity in Macau.</p>
         <p class="chip"><span class="dot"></span>CISC7204 Data Science Practice (2026-1) &middot; Macau</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">View the three projects</a>
+          <a class="btn btn-primary" href="#work">View the four projects</a>
           <a class="btn" href="mailto:mc65374@um.edu.mo">mc65374@um.edu.mo</a>
         </div>
       </div>
@@ -72,7 +73,7 @@
           <p>I am <strong>Fong Chin Wai (Vivi)</strong>, a master's student in the Master's Degree Programme in Data Science at the <strong>University of Macau</strong>, based at the <strong>Institute of Artificial Intelligence and Brain Sciences</strong>, with a specialization in <strong>Artificial Intelligence Applications</strong> (Student ID mc653748). I live and study in Macau, and my coursework in CISC7204 Data Science Practice is what this site documents.</p>
           <p>My first degree was a <strong>Bachelor of Science in Computer Science at the University of Macau</strong>, completed within the <strong>Honours College</strong>. That path left me with two habits that show up in every project below: I read code and data formats before I trust a summary, and I am comfortable moving between a notebook cell, a version-controlled repository and a published web page. The data science programme added the statistics side &mdash; correlation and collinearity, train/test discipline, cross-validation, regularisation &mdash; which is where the modelling decisions in these projects come from.</p>
           <p>The tool stack I actually use: <strong>Python</strong> with <strong>pandas</strong> and <strong>NumPy</strong> for loading, reshaping and imputing; <strong>scikit-learn</strong> for linear, multiple and polynomial regression, Ridge regularisation, <code>GridSearchCV</code> and <code>cross_val_score</code>; <strong>Matplotlib</strong> and <strong>Seaborn</strong> for the static chart families; <strong>Plotly</strong>, <strong>Dash</strong> and <strong>Folium</strong> for interactive and geographic views; <strong>Jupyter Notebook</strong> as the working environment; <strong>Git</strong>, <strong>GitHub</strong> and <strong>GitHub Pages</strong> to version and publish; and <strong>SQL</strong> for querying when the data lives in a table rather than a file.</p>
-          <p>Roles differ by project, and I keep the difference visible. <strong>Assignment 01</strong> and <strong>Assignment 02</strong> were carried out by me end to end: I wrote, ran and debugged all eighteen notebooks, produced every figure, and wrote the interpretation. Assignment 02 was submitted as <strong>Pair 08</strong> with Fong Hoi Lam (mc654953), and the repository records that both members reproduced the full notebook set independently from start to finish. The <strong>Macau transport study</strong> is team work: I am a member of <strong>Class E Team 01</strong>, and the project is hosted by the team organisation <a href="https://github.com/CISC7204-ClassE-Team01" target="_blank" rel="noopener">CISC7204-ClassE-Team01</a>, where my contribution was the data verification notebook, the zone-level and hour-level matching tables behind the supply-demand ratios, and the two figures submitted with the proposal.</p>
+          <p>Roles differ by project, and I keep the difference visible. <strong>Assignment 01</strong> and <strong>Assignment 02</strong> were carried out by me end to end: I wrote, ran and debugged all eighteen notebooks, produced every figure, and wrote the interpretation. Assignment 02 was submitted as <strong>Pair 08</strong> with Fong Hoi Lam (mc654953), and the repository records that both members reproduced the full notebook set independently from start to finish. The <strong>Macau transport study</strong> is team work: I am a member of <strong>Class E Team 01</strong>, and the project is hosted by the team organisation <a href="https://github.com/CISC7204-ClassE-Team01" target="_blank" rel="noopener">CISC7204-ClassE-Team01</a>, where my contribution was the data verification notebook, the zone-level and hour-level matching tables behind the supply-demand ratios, and the two figures submitted with the proposal. The <strong>semester project</strong> is the same team's final study: I led module 3, which covered the ingest-and-integrate pipeline, the 24-district map layer, the district-by-hour demand grid, the dashboard, and the twelve-check quality review that every reported number passed through.</p>
           <p>How I work, in one sentence: acquire and profile before cleaning, log every imputation and dtype decision, evaluate only on held-out data, state the limitation next to the finding it limits, and leave a reproduction path that a reader can follow without asking me anything.</p>
         </div>
         <div>
@@ -114,12 +115,28 @@
       <div class="sec-head">
         <div>
           <p class="eyebrow">Selected work</p>
-          <h2>Three projects, three questions, three repositories.</h2>
+          <h2>Four projects, four questions, three repositories.</h2>
         </div>
         <p>Each card opens a full project page: the research question, the datasets and their permissions, the method, the numbered findings, the figures, the limitations, and the notebook order needed to reproduce it.</p>
       </div>
 
       <div class="proj-grid">
+
+        <a class="proj-card" href="semester-project.html">
+          <div class="thumb">
+            <img src="assets/semester-project/images/viz_fig02a_rq1_coupling.png" alt="Visitor arrivals, hotel occupancy and bus ridership plotted together over 36 months">
+          </div>
+          <div class="card-body">
+            <p class="kicker">Semester project &middot; Class E Team 01 &middot; M3 lead</p>
+            <h3>Do Visitor Arrivals, Hotel Occupancy and Bus Ridership Actually Move Together?</h3>
+            <p class="question">Over 36 complete months, do the three series move together, does occupancy keep its own link to ridership once arrivals are controlled for, and where does supply diverge from demand?</p>
+            <p class="kpi"><strong>r = 0.759</strong><span>arrivals against bus ridership; the occupancy link collapses to a partial r of 0.179 once arrivals are held constant</span></p>
+            <div class="card-foot">
+              <span class="status"><i></i>Submitted</span>
+              <span class="go">Open project &rarr;</span>
+            </div>
+          </div>
+        </a>
 
         <a class="proj-card" href="assignment01.html">
           <div class="thumb">
@@ -171,7 +188,7 @@
 
       </div>
 
-      <p class="note">The eighteen notebooks behind the first two projects live in <a href="https://github.com/FongChinWai-Vivi/data-science-project" target="_blank" rel="noopener">FongChinWai-Vivi/data-science-project</a>; the transport study lives in the team organisation repository. Every number on this site comes from running those notebooks, and each project page states exactly which folder to run.</p>
+      <p class="note">The eighteen assignment notebooks and the semester project artefacts live in <a href="https://github.com/FongChinWai-Vivi/data-science-project" target="_blank" rel="noopener">FongChinWai-Vivi/data-science-project</a>; the semester project is co-owned with five teammates and its canonical copy stays in the team organisation repository. Every number on this site comes from running those notebooks, and each project page states exactly which folder to run.</p>
     </div>
   </section>
 
@@ -182,7 +199,7 @@
           <p class="eyebrow">Approach</p>
           <h2>How I work through a dataset.</h2>
         </div>
-        <p>The same four moves run through all three projects. What changes is the data; what stays fixed is the order of the decisions and the fact that each one leaves a trace.</p>
+        <p>The same four moves run through all four projects. What changes is the data; what stays fixed is the order of the decisions and the fact that each one leaves a trace.</p>
       </div>
       <div class="steps">
         <div class="step">
@@ -234,7 +251,7 @@
           <ol class="feedback-list">
             <li>Every project states an explicit <strong>Limitation</strong> a reader can quote without opening the repository.</li>
             <li>The regression case names the specific evidence behind its claims &mdash; the engine-size scatter at r = 0.872, the model comparison and the grid-search chart &mdash; instead of describing an improvement in general terms.</li>
-            <li>Links point at the maintained home of each project: the team organisation repository for the transport study, and the Assignment 01 and Assignment 02 folders of the project repository for the coursework.</li>
+            <li>Links point at the maintained home of each project: the team organisation repository for the semester project and the preliminary transport study, and the Assignment 01 and Assignment 02 folders of the project repository for the coursework.</li>
             <li>The <strong>AI assistance disclosure</strong> above states which tool was used and for what, as the course policy requires.</li>
           </ol>
           <p>The changes are in commit <code>1c472fd</code> (&ldquo;Present the portfolio as three cases and correct the semester project link&rdquo;). The review log, including what the reviewer could and could not identify unaided, is in <a href="https://github.com/FongChinWai-Vivi/data-science-portfolio/blob/main/FEEDBACK.md">FEEDBACK.md</a>.</p>

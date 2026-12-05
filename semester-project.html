@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visitor Arrivals, Hotel Occupancy and Bus Ridership in Macao | Fong Chin Wai (Vivi)</title>
+<meta name="description" content="CISC7204 Class E Team 01 semester project: 36 months of Macao visitor arrivals, hotel occupancy and bus ridership, three hypothesis tests, a seasonal comparison against 2026, and a district-by-hour supply-demand dashboard.">
+<meta name="author" content="Fong Chin Wai (Vivi)">
+<meta name="theme-color" content="#1B4F72">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <nav class="nav container" aria-label="Primary navigation">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M5 31 14 9l7 17 5-12 9 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="9" r="2.5" fill="currentColor"/><circle cx="21" cy="26" r="2.5" fill="currentColor"/></svg>
+      <span>Fong Chin Wai (Vivi) / Data Science</span>
+    </a>
+    <div class="navlinks">
+      <a href="index.html#work">Work</a>
+      <a class="hide-sm" href="assignment01.html">Assignment 01</a>
+      <a class="hide-sm" href="assignment02.html">Assignment 02</a>
+      <a class="hide-sm" href="semester-project.html" aria-current="page">Semester Project</a>
+      <a class="hide-sm" href="macau-transport.html">Preliminary</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#ai">AI &amp; Feedback</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <div class="detail-hero">
+    <div class="container">
+      <p class="crumb"><a href="index.html">&larr; Portfolio home</a></p>
+      <p class="eyebrow">Semester project &middot; Class E Team 01 &middot; Team work &middot; Submitted 5 December 2026</p>
+      <h1>Do Visitor Arrivals, Hotel Occupancy and Bus Ridership Actually Move Together?</h1>
+      <p class="lede">Three official Macao series over 36 complete months, tested rather than assumed: arrivals and ridership do move together, arrivals and occupancy do move together, but occupancy loses its own association with ridership once arrival volume is controlled for. The same data then shows where and when supply and demand diverge, down to the district and the hour.</p>
+      <ul class="meta-row">
+        <li><b>Role</b> M3 lead &mdash; pipeline, district map, dashboard</li>
+        <li><b>Tools</b> Python, pandas, SciPy, statsmodels, Plotly, Dash, Matplotlib</li>
+        <li><b>Unit of analysis</b> Month and quarter for tests; district &times; hour for matching</li>
+        <li><b>Status</b> Submitted for grading</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="container">
+
+      <section id="question">
+        <h2>Research questions</h2>
+        <p><b>RQ1.</b> Over the 36 complete months from January 2023 to December 2025, do monthly visitor arrivals, hotel occupancy and bus ridership move together, and does the occupancy-ridership association survive once arrival volume is controlled for?</p>
+        <p><b>RQ2.</b> How does the intra-year pattern differ across the four seasons, and does the partial year 2026 follow the same shape? The nine months of 2026 (January to September) are used only for the seasonal comparison and an out-of-sample check, never inside the hypothesis tests.</p>
+        <p>The design is deliberate about what counts as evidence. Three hypotheses are stated before testing, the test window ends in December 2025 so that 2026 stays out of sample, and a negative result is reported as a negative result instead of being dropped.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>Hypothesis</th><th>Monthly result (n = 36)</th><th>Quarterly result (n = 12)</th><th>Outcome</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>H1</b> &mdash; arrivals and bus ridership are positively associated</td><td>r = 0.759, p &lt; 0.001, 95% CI 0.57 to 0.87</td><td>r = 0.917</td><td>Supported</td></tr>
+            <tr><td><b>H2a</b> &mdash; arrivals and hotel occupancy are positively associated</td><td>r = 0.913, p &lt; 0.001, 95% CI 0.84 to 0.95</td><td>r = 0.970</td><td>Supported</td></tr>
+            <tr><td><b>H2b</b> &mdash; the association is stronger for overnight than for same-day visitors</td><td>occupancy rate 0.861 vs 0.891, p = 0.463; hotel guests 0.921 vs 0.694, p &lt; 0.001</td><td>not tested</td><td>Partially supported</td></tr>
+            <tr><td><b>H3</b> &mdash; occupancy and ridership remain associated once arrivals are controlled for</td><td>partial r = 0.179, p = 0.303</td><td>partial r = 0.340, p = 0.306</td><td>Not supported</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="data">
+        <h2>Datasets and permissions</h2>
+        <p>Four official Macao sources, all public, all aggregate. No personal records are used anywhere in the project, and no source is redistributed: the repository ships the delivered panels, not the raw downloads.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>Dataset</th><th>Content used</th><th>Source and permission</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Visitor arrivals</td><td>Monthly arrivals by visitor type, 2023-01 to 2026-09 (45 months)</td><td>DSEC &mdash; public statistics, aggregate counts</td></tr>
+            <tr><td>Hotel occupancy</td><td>Monthly occupancy rate, guest counts and overnight versus same-day split</td><td>DSEC &mdash; public statistics, aggregate counts</td></tr>
+            <tr><td>Bus ridership</td><td>Monthly passenger trips on the public bus network, plus departures by route and hour</td><td>DSAT &mdash; public transport statistics and open data</td></tr>
+            <tr><td>District-by-hour visitor head-count</td><td>Visitor presence by statistical district and hour of day, used for the supply-demand grid</td><td>MGTO Data+ &mdash; public aggregate counts</td></tr>
+            <tr><td>Network geography</td><td>586 bus stops, 91 routes and 24 statistical district polygons</td><td>Government Data Open Platform &mdash; open data, infrastructure only</td></tr>
+          </tbody>
+        </table>
+        <p>All retrievals are dated 4 November 2026. Two panels anchor the work: a monthly panel of 45 rows (36 in the test window) and 15 quarterly rows, and a district-by-hour panel of 25,920 rows built on the 24 districts.</p>
+      </section>
+
+      <section id="method">
+        <h2>Methods and tools</h2>
+        <p>Environment: Python with pandas for the build, SciPy and statsmodels for inference, Plotly and Dash for the interactive layer, Matplotlib for the report figures.</p>
+        <table class="kv">
+          <thead>
+            <tr><th>Stage</th><th>What it does</th><th>Artifact</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ingest and clean</td><td>Load the four sources, standardise month keys, resolve district names, log every decision</td><td><code>01_ingest.py</code> &rarr; <code>02_clean_series.py</code></td></tr>
+            <tr><td>Build series</td><td>Three module builds for arrivals, hotel tables and bus departures</td><td><code>build_arrivals.py</code>, <code>build_hotel_tables.py</code></td></tr>
+            <tr><td>Assemble panels</td><td>Join the modules into the monthly, quarterly and district-hour panels</td><td><code>03_panel_build.py</code>, <code>build_panels.py</code></td></tr>
+            <tr><td>Quality gate</td><td>Twelve checks before any number is reported</td><td>9 PASS, 3 INFO, 0 WARN, 0 FAIL</td></tr>
+            <tr><td>Test</td><td>Pearson correlation with confidence intervals, Fisher z, Williams test for dependent correlations, partial correlation controlling for arrivals</td><td>H1 to H3 results above</td></tr>
+            <tr><td>Present</td><td>Seasonal index, 2026 out-of-sample comparison, zone and district matching, hourly profiles, sixteen linked dashboard charts</td><td>Report figures, dashboard, interactive map</td></tr>
+          </tbody>
+        </table>
+        <p>The twelve-check gate is the part I would defend hardest: it is what allows the report to state that a mismatch between supply and demand is a finding about the city rather than a symptom of a broken join.</p>
+      </section>
+
+      <section id="findings">
+        <h2>Key findings</h2>
+        <ol class="findings">
+          <li><b>Arrivals are back above the pre-pandemic ceiling.</b> 40,069,360 visitor arrivals in 2025, <b>1.7 per cent above 2019</b>, and 32,181,272 in January to September 2026, 8.5 per cent above the same months of 2025.</li>
+          <li><b>Each visitor now takes far fewer bus trips.</b> Trips per arrival fell from <b>9.96</b> in 2023Q1 to <b>5.56</b> in 2025Q3, a drop of about 44 per cent, which means ridership growth lags arrival growth by design rather than by accident.</li>
+          <li><b>The co-movement is real but the causal story is thin.</b> Arrivals correlate with ridership at r = 0.759 and with occupancy at r = 0.913, yet occupancy and ridership share only a partial r = 0.179 once arrivals are controlled for &mdash; arrival volume carries the relationship.</li>
+          <li><b>Seasonality is stable, and 2026 sits above it.</b> The seasonal index peaks at <b>128.97 in August</b> and bottoms at <b>88.41 in September</b>; every month of 2026 is above its 2023-2025 baseline, 27.84 per cent higher in total, with a rank correlation of 0.800.</li>
+          <li><b>The constraint is place, not fleet size.</b> The Peninsula holds 42.23 per cent of visitor head-count but 66.42 per cent of departures, a supply-demand ratio of <b>1.573</b>; Taipa and Cotai holds 56.10 per cent of head-count against 28.68 per cent of departures, a ratio of <b>0.511</b>.</li>
+          <li><b>The constraint is also hour.</b> Visitor demand peaks at <b>16:00</b> while weekday departures peak at <b>08:00</b>, and the 00:00 to 05:59 band carries 20.18 per cent of daily head-count against 3.58 per cent of weekday departures.</li>
+          <li><b>One district absorbs the city.</b> Cotai Reclamation Area takes 43.96 per cent of the 134 million district-hour observations, and the top three districts take 62.43 per cent, so a city-wide average is the least informative number available.</li>
+        </ol>
+      </section>
+
+      <section id="figures">
+        <h2>Representative figures</h2>
+        <p>Four of the 24 figures in the submitted report, exported to <code>assets/semester-project/images/</code> in this repository.</p>
+        <div class="figs two">
+          <figure class="fig">
+            <img src="assets/semester-project/images/viz_fig02a_rq1_coupling.png" alt="Visitor arrivals, hotel occupancy and bus ridership plotted together and as z-scores">
+            <figcaption>Figure 1 &mdash; the three series together, and again as z-scores so that co-movement reads on one scale, 2023-01 to 2025-12.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/semester-project/images/viz_fig_h1_correlation_matrix.png" alt="Correlation matrix for the three series">
+            <figcaption>Figure 2 &mdash; correlation matrix behind H1 and H2, with the arrival-controlled partial correlation that fails H3.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/semester-project/images/fig2_zone_mismatch.png" alt="Supply and demand shares for the three macro-zones">
+            <figcaption>Figure 3 &mdash; demand and supply shares by macro-zone, 2026: the Peninsula over-served at 1.573, Taipa and Cotai under-served at 0.511.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/semester-project/images/fig3_hourly_profile.png" alt="Hourly demand share against weekday and weekend departure share">
+            <figcaption>Figure 4 &mdash; hourly demand against departures: the demand peak at 16:00 sits eight hours after the supply peak at 08:00.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/semester-project/images/fig8_seasonality.png" alt="Seasonal index by month">
+            <figcaption>Figure 5 &mdash; seasonal index: August at 128.97, September at 88.41.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="assets/semester-project/images/viz_fig12_dashboard_preview.png" alt="Dashboard preview with linked charts">
+            <figcaption>Figure 6 &mdash; the dashboard: six KPI cards and sixteen linked charts across year, zone, district and hour.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="deliverables">
+        <h2>Deliverables</h2>
+        <ul class="files">
+          <li><span class="lbl">Report</span> 44 pages, 24 figures, 19 tables, 15 references &mdash; submitted 5 December 2026</li>
+          <li><span class="lbl">Notebooks</span> <code>cisc7204_pipeline_M3.ipynb</code> (83 cells, 40 code) and <code>CISC7204_ClassE_Team01_Visualization.ipynb</code> (38 cells, 21 code)</li>
+          <li><span class="lbl">Dashboard</span> 6 KPI cards, 16 linked charts, plus an offline HTML build and a 24-district interactive map</li>
+          <li><span class="lbl">Panels</span> monthly (45 rows), quarterly (15 rows) and district-by-hour (25,920 rows)</li>
+          <li><span class="lbl">Storytelling</span> individual video, 13 min 38 s, published on <a href="https://www.youtube.com/watch?v=tYAOS7rrbx0" target="_blank" rel="noopener">YouTube</a>, with the demo recording on <a href="https://drive.google.com/file/d/1gxJxOOH09gjH6I8qnPxx0Jt5MuD2JNwf/view?usp=sharing" target="_blank" rel="noopener">Google Drive</a></li>
+          <li><span class="lbl">Team repository</span> <a href="https://github.com/CISC7204-ClassE-Team01/Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao" target="_blank" rel="noopener">CISC7204-ClassE-Team01 / Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao</a></li>
+          <li><span class="lbl">Project repository</span> <a href="https://github.com/FongChinWai-Vivi/data-science-project" target="_blank" rel="noopener">FongChinWai-Vivi / data-science-project</a> &mdash; the same artefacts, collected with the two assignments</li>
+        </ul>
+      </section>
+
+      <section id="limitations">
+        <h2>Limitations</h2>
+        <ul class="feedback-list">
+          <li>The three series come from different measurement systems, so a correlation across them cannot be assumed to mean one drives another; H3 is reported precisely because it does not hold.</li>
+          <li>The test window is 36 months, which is the longest clean post-pandemic span available and also short enough that a single unusual quarter carries weight.</li>
+          <li>2026 is a nine-month partial year, used for seasonal shape and out-of-sample comparison only.</li>
+          <li>Departures by hour are estimated from route schedules rather than observed vehicle movements, so the hourly supply profile carries a modelling assumption.</li>
+          <li>Hotel occupancy is a simple average across reporting hotels; it does not weight by room count or by district.</li>
+          <li>Correlation analysis assumes linear association, and the district-hour grid depends on the source's district boundaries as published.</li>
+        </ul>
+      </section>
+
+      <section id="reproduce">
+        <h2>How to reproduce</h2>
+        <p>The team repository is the canonical copy and holds the raw downloads and the full build chain. The order matters: the visualisation notebook reads the panels that the pipeline notebook writes.</p>
+        <ol class="steps-ol">
+          <li>Clone the team repository: <code>git clone https://github.com/CISC7204-ClassE-Team01/Visualizing-the-Relationship-Between-Visitor-Arrivals-Hotel-Occupancy-and-Bus-Ridership-in-Macao.git</code></li>
+          <li>Install the dependencies listed in its <code>requirements.txt</code>, then run the cleaning chain: <code>python scripts/data_cleaning/run_all.py</code></li>
+          <li>Rebuild the panels: <code>python scripts/build_panels.py</code></li>
+          <li>Run <code>notebooks/cisc7204_pipeline_M3.ipynb</code>, then <code>notebooks/CISC7204_ClassE_Team01_Visualization.ipynb</code>. For a headless run: <code>jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3000</code></li>
+          <li>Check the results against the reported values: 36 months, r = 0.759 for arrivals against ridership, r = 0.913 for arrivals against occupancy, partial r = 0.179 for H3.</li>
+        </ol>
+        <p>The three delivered panels are also committed in my <a href="https://github.com/FongChinWai-Vivi/data-science-project" target="_blank" rel="noopener">data-science-project</a> repository under <code>data/semester_project/</code>, so H1 and H2 can be recomputed with pandas alone, without any download.</p>
+      </section>
+
+      <section id="contribution">
+        <h2>My contribution</h2>
+        <p>This is team work: <strong>Class E Team 01</strong>, six members, CISC7204 Data Science and Data Visualization, semester 1 of 2026-2027. I led module 3. My part:</p>
+        <ul class="feedback-list">
+          <li>Built the M3 pipeline notebook that ingests, cleans and integrates all three modules into the panels every later number depends on &mdash; 83 cells, 40 of them code.</li>
+          <li>Built the 24-district map layer and the district-by-hour demand grid, which is what turns a city-wide correlation into a statement about where and when the mismatch happens.</li>
+          <li>Built the dashboard: six KPI cards and sixteen linked charts across year, zone, district and hour, with an offline HTML build so that the result can be opened without a server.</li>
+          <li>Ran quality review on the delivered numbers, including the twelve-check gate that produced 9 PASS, 3 INFO, 0 WARN and 0 FAIL before the report was written.</li>
+          <li>Produced my individual storytelling video, 13 min 38 s, covering the truthful, functional, beautiful and insightful questions the report is judged against.</li>
+        </ul>
+        <ul class="files">
+          <li><span class="lbl">Module</span> M3 lead &mdash; pipeline, integration, district map, dashboard, quality review</li>
+          <li><span class="lbl">Team</span> Class E Team 01 &mdash; six members, submitted 5 December 2026</li>
+          <li><span class="lbl">Course project</span> Semester project for CISC7204 Data Science and Data Visualization, Class E (2026-2027 Semester 1)</li>
+        </ul>
+      </section>
+
+      <nav class="pager" aria-label="Project navigation">
+        <div class="side">
+          <a class="btn" href="macau-transport.html">&larr; Preliminary project</a>
+        </div>
+        <div class="side">
+          <a class="btn btn-primary" href="index.html#work">Back to all projects &rarr;</a>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <span>&copy; 2026 Fong Chin Wai (Vivi) &middot; mc653748 &middot; <a href="mailto:mc65374@um.edu.mo">mc65374@um.edu.mo</a></span>
+    <span>CISC7204 Data Science Practice (2026-1) &middot; Built with GitHub Pages</span>
+  </div>
+</footer>
+
+</body>
+</html>
